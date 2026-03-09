@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Title -->
+    <title>Q4 Drill 1</title>
+
+    <!-- Icon -->
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+    <link rel="icon" type="image/png" href="BLUE.png">
+
+    <style>
+        /* Style for body */
+        body{
+            font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            margin-top: 100px;
+            background-color: lightsteelblue;
+        }
+
+        /* Style for container */
+        .container{
+            background-color: white;
+            border: 1px solid #ccc;
+            border-radius: 25px;
+            border: none;
+            padding: 20px;
+            width: 300px;
+            margin: auto;
+        }
+
+        /* Style for input */
+        input{
+            padding: 6px;
+            width: 250px;
+            margin-bottom: 10px;
+            align-items: center;
+            border-radius: 10px;
+            border-color: #ccc;
+        }
+
+        /* Style for button */
+        button{
+            background-color: lightslategray;
+            color: white;
+            padding: 8px;
+            border-radius: 10px;
+            border: none;
+            width: 100%;
+        }
+
+        /* Style for output */
+        output{
+            margin-top: 15px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Center Items -->
+        <center>
+            <!-- Title -->
+            <h2> Electricity Consumption Classifier </h2>
+
+            <!-- Logo -->
+            <a href="file:///C:/Users/nahar/OneDrive/Documents/Desktop/LP_ICT9RUBY_Q4Drill1_Na_Hahyun/BLUE.png" target="_blank">
+                <img src="BLUE.png" alt="logo" height="150">
+            </a>
+
+            <!-- Spacing -->
+            <br><br>
+
+            <!-- Type kilowatt -->
+            <input type="number" id="kwh" placeholder="input kilowatt per hour"> 
+            
+            <!-- Spacing -->
+            <br>
+
+            <!-- Button for Consumption Classification -->
+            <button onclick="consumptionClassification();"> <b> Consumption Classification </b> </button>
+        </center>
+
+            <!-- Results -->
+            <div class="output">
+                <p id="category"></p>
+            </div>
+    </div>
+    
+    <script>
+        // Functions
+        function consumptionClassification() {
+
+            var kwh = document.getElementById("kwh").value;
+
+            // Check if empty
+            if (kwh === "") {
+                alert("Please enter the usage.");
+                return;
+            }
+
+            kwh = Number(kwh);
+
+            var category = "";
+            var description = "";
+
+            if (kwh <= 100) {
+                category = "Lifeline Consumer";
+                description = "Discounted electricity rates";
+            }
+            else if (kwh <= 200) {
+                category = "Low Consumption";
+                description = "Normal residential rate";
+            }
+            else if (kwh <= 300) {
+                category = "Average Consumption";
+                description = "Typical electricity usage";
+            }
+            else if (kwh <= 500) {
+                category = "High Consumption";
+                description = "Higher electricity usage";
+            }
+            else {
+                category = "Very High Consumption";
+                description = "Heavy electricity users";
+            }
+
+            // Alert message
+            alert(category + " : " + description);
+
+            // Results under button
+            document.getElementById("category").innerHTML =
+                "<b>Category: </b>" + category + "<br><b>Description: </b>" + description;
+        }
+
+    </script>
+
+</body>
+</html>
